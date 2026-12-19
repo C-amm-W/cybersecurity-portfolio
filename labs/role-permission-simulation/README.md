@@ -8,15 +8,24 @@
 
 This runnable TypeScript lab demonstrates multi-role additive permission resolution, deny-by-default authorization, explicit-deny precedence, expiring overrides, unknown-role and unknown-permission rejection, application provisioning, object ownership, field-level filtering, fail-closed resolver behavior, and synthetic audit-event creation.
 
-## Requirements and commands
+## Run the demo
 
-Node.js 22.18 or newer is required for native TypeScript type stripping. TypeScript is used for static checking.
+From the repository root, use Node.js 22.18 or newer:
 
 ```bash
-npm install
+cd labs/role-permission-simulation
 npm test
-npm run typecheck
 ```
+
+No database, account, credentials, or dependency installation is needed for the runtime tests. Static checking is separate: `npm run typecheck` expects a separately installed TypeScript compiler. The package does not currently pin or install that compiler, so installing this package alone does not make the type-check command reproducible.
+
+### What to look for
+
+1. **App access is not action access.** A user can qualify to enter an app without being allowed to take every action inside it.
+2. **An allow does not override an active explicit deny.** Compare the baseline role grant with the result when an explicit deny applies.
+3. **Route access is not record access.** The demo checks the specific record and filters fields rather than returning everything once a route is allowed.
+
+Start with the [test directory](tests/) and compare allowed and denied outcomes. Audit events here are synthetic decision records, not a production log.
 
 ## Structure
 
